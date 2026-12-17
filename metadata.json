@@ -1,0 +1,6 @@
+{
+  "name": "Nexify",
+  "description": "Social short-video, creator studio, live streaming, native business ads, and e-commerce marketplace platform.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

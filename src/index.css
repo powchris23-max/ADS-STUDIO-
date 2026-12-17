@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --nx-bg: #f6f3f8;
+    --nx-surface: #ffffff;
+    --nx-surface-elevated: #efeaf3;
+    --nx-border: rgba(20, 12, 28, 0.1);
+    --nx-text: #140c1c;
+    --nx-muted: #61556e;
+    --nx-accent: #ec4899;
+    --nx-accent-2: #8b5cf6;
+  }
+
+  .dark {
+    --nx-bg: #08040c;
+    --nx-surface: #120b18;
+    --nx-surface-elevated: #1b1124;
+    --nx-border: rgba(255, 255, 255, 0.12);
+    --nx-text: #ffffff;
+    --nx-muted: #b5a8c4;
+    --nx-accent: #ec4899;
+    --nx-accent-2: #8b5cf6;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--nx-bg);
+    color: var(--nx-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.nx-crimson-bg {
+  background: radial-gradient(circle at 50% 0%, #520a2e 0%, #240719 38%, #09060d 82%);
+}
+
+.nx-settings-bg {
+  background: linear-gradient(180deg, #0d131f 0%, #090d16 100%);
+}
+
+.nx-glass {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes nx-float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-84px) scale(1.12);
+  }
+}
+
+.animate-nx-gift {
+  animation: nx-float-up 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nx-heart-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-14deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1.25) rotate(8deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -72%) scale(1.05) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -128%) scale(1.35) rotate(6deg);
+  }
+}
+
+.animate-nx-heart-burst {
+  animation: nx-heart-burst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nx-tap-cue {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.animate-nx-tap-cue {
+  animation: nx-tap-cue 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Light-mode surface & text adaptation for non-feed screens */
+.nx-light-adapt {
+  color: #140c1c;
+}
+.nx-light-adapt .bg-white\/5,
+.nx-light-adapt .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+.nx-light-adapt .border-white\/10,
+.nx-light-adapt .border-white\/15 {
+  border-color: rgba(20, 12, 28, 0.12);
+}
+.nx-light-adapt .text-white\/40,
+.nx-light-adapt .text-white\/45,
+.nx-light-adapt .text-white\/50,
+.nx-light-adapt .text-white\/55,
+.nx-light-adapt .text-white\/60,
+.nx-light-adapt .text-white\/65,
+.nx-light-adapt .text-white\/70,
+.nx-light-adapt .text-white\/75,
+.nx-light-adapt .text-white\/80 {
+  color: #5b4d68;
+}
+/* Keep white typography inside dark media overlays & gradient buttons */
+.nx-light-adapt .bg-black *,
+.nx-light-adapt .bg-\[\#16111c\] *,
+.nx-light-adapt .bg-\[\#131b2b\] *,
+.nx-light-adapt .bg-\[\#e6248e\],
+.nx-light-adapt .bg-\[\#e6248e\] *,
+.nx-light-adapt .bg-gradient-to-r,
+.nx-light-adapt .bg-gradient-to-r *,
+.nx-light-adapt .bg-gradient-to-br.from-pink-600\/20 * {
+  color: #ffffff;
+}
+.nx-light-adapt .bg-\[\#16111c\],
+.nx-light-adapt .bg-black {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

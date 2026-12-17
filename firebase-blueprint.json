@@ -1,0 +1,324 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator or business profile synced across devices without private PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 240 },
+        "serviceBio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 250000 },
+        "backgroundUrl": { "type": "string", "maxLength": 250000 },
+        "accountType": { "type": "string", "enum": ["creator", "business"] },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "postsCount": { "type": "number" },
+        "customersCount": { "type": "number" },
+        "freeAdsUsed": { "type": "number" },
+        "adCredits": { "type": "number" },
+        "subscriptionTier": { "type": "string", "enum": ["free", "ads_10", "capcut_pro", "nexify_all"] },
+        "creatorFundingUnlocked": { "type": "boolean" },
+        "businessFundingUnlocked": { "type": "boolean" },
+        "themePreference": { "type": "string", "enum": ["dark", "light"] },
+        "accentTheme": { "type": "string", "maxLength": 30 },
+        "regionCode": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "handle", "displayName", "accountType", "followersCount", "followingCount", "postsCount", "customersCount", "freeAdsUsed", "adCredits", "subscriptionTier", "creatorFundingUnlocked", "businessFundingUnlocked", "themePreference", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII, device context, and personal wallet balance restricted strictly to the profile owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "countryDialCode": { "type": "string", "maxLength": 10 },
+        "deviceLabel": { "type": "string", "maxLength": 120 },
+        "lastIp": { "type": "string", "maxLength": 64 },
+        "lastLocation": { "type": "string", "maxLength": 100 },
+        "fcmToken": { "type": "string", "maxLength": 500 },
+        "walletBalanceUsd": { "type": "number" },
+        "earningsUsd": { "type": "number" },
+        "onboardingCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "walletBalanceUsd", "earningsUsd", "onboardingCompleted", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Short video, photo, or native business/product/employment ad in Nexify.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 250000 },
+        "category": { "type": "string", "enum": ["Entertainment Center", "Comedy", "Gaming", "Ads", "Business", "Life Hacks", "Streamer", "Live", "Gifts", "Sponsors", "Music", "Sports"] },
+        "mediaType": { "type": "string", "enum": ["video", "image"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "coverUrl": { "type": "string", "maxLength": 2000 },
+        "localCacheId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "soundTitle": { "type": "string", "maxLength": 120 },
+        "soundArtist": { "type": "string", "maxLength": 100 },
+        "soundPreviewUrl": { "type": "string", "maxLength": 500 },
+        "soundTrimStart": { "type": "number" },
+        "soundTrimEnd": { "type": "number" },
+        "isAd": { "type": "boolean" },
+        "adType": { "type": "string", "enum": ["none", "business", "product", "employment"] },
+        "adPhone": { "type": "string", "maxLength": 30 },
+        "adLocation": { "type": "string", "maxLength": 120 },
+        "adStreetAddress": { "type": "string", "maxLength": 180 },
+        "adPrice": { "type": "number" },
+        "fulfillmentMode": { "type": "string", "enum": ["none", "delivery", "collection", "both"] },
+        "boostLevel": { "type": "number" },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "discloseCommercial": { "type": "boolean" },
+        "brandPartnership": { "type": "boolean" },
+        "videoLanguage": { "type": "string", "maxLength": 40 },
+        "aiGenerated": { "type": "boolean" },
+        "highQualityUpload": { "type": "boolean" },
+        "allowComments": { "type": "boolean" },
+        "allowReuse": { "type": "boolean" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "regionCode": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorHandle", "authorName", "category", "mediaType", "mediaUrl", "caption", "isAd", "adType", "fulfillmentMode", "boostLevel", "likesCount", "commentsCount", "sharesCount", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "User comment on a Nexify post.",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorAvatar": { "type": "string", "maxLength": 250000 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commentId", "postId", "authorId", "authorHandle", "text", "likesCount", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "User like record on a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Delivery, collection, or employment application request sent on an ad/product.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "buyerPhone": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "requestType": { "type": "string", "enum": ["delivery", "collection", "employment"] },
+        "deliveryAddress": { "type": "string", "maxLength": 200 },
+        "note": { "type": "string", "maxLength": 300 },
+        "amountUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "postId", "sellerId", "buyerId", "buyerName", "buyerPhone", "requestType", "amountUsd", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Stays, events, creator sessions, and business visit reservations.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userPhone": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "serviceTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "bookingType": { "type": "string", "enum": ["stay", "event", "creator_session", "business_visit"] },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "checkInDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "guests": { "type": "number" },
+        "priceUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed"] },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "userId", "userName", "userPhone", "serviceTitle", "bookingType", "city", "checkInDate", "guests", "priceUsd", "status", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "1-on-1 direct message between Nexify users.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "threadId", "senderId", "senderHandle", "recipientId", "recipientHandle", "text", "createdAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live broadcast room with tools, gifts, and chat.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "hostAvatar": { "type": "string", "maxLength": 250000 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "soundTitle": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "viewerCount": { "type": "number" },
+        "giftsTotalUsd": { "type": "number" },
+        "coHostEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamId", "hostId", "hostHandle", "title", "category", "status", "viewerCount", "giftsTotalUsd", "coHostEnabled", "createdAt", "updatedAt"]
+    },
+    "LiveMessage": {
+      "title": "LiveMessage",
+      "description": "Chat message or paid gift event inside a live stream.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "giftName": { "type": "string", "maxLength": 40 },
+        "giftAmountUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "senderId", "senderHandle", "text", "giftAmountUsd", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Subscription, ad pack, boost, gift, or market payment record settled to owner bank ledger.",
+      "type": "object",
+      "properties": {
+        "txId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "payerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "payerEmail": { "type": "string", "maxLength": 120 },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "txType": { "type": "string", "enum": ["subscription", "ad_pack", "boost", "gift", "market_order", "funding_claim"] },
+        "planId": { "type": "string", "maxLength": 60 },
+        "paymentMethod": { "type": "string", "enum": ["card", "ecocash", "bank_transfer", "wallet"] },
+        "amountUsd": { "type": "number" },
+        "ownerSettlementEmail": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["settled", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txId", "payerId", "recipientId", "txType", "planId", "paymentMethod", "amountUsd", "ownerSettlementEmail", "status", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Follower relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followId": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "followerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followId", "followerId", "targetId", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app alert for likes, comments, gifts, orders, and funding milestones.",
+      "type": "object",
+      "properties": {
+        "notifId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorHandle": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "gift", "order", "funding", "system"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notifId", "recipientId", "actorId", "type", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public creator/business profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private user PII, device info, and wallet metrics."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public feed videos, photos, and native ads."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a specific post."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Likes on a specific post."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Product delivery/collection requests and employment applications."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Hotel/stay, event, creator studio, and business visit bookings."
+    },
+    "/directMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Private 1-on-1 inbox messages between Nexify users."
+    },
+    "/liveStreams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Active and ended live streams."
+    },
+    "/liveStreams/{streamId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/LiveMessage" },
+      "description": "Live stream chat messages and gifts."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Payments for subscriptions, ad packs, boosts, gifts, and market purchases."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Follow relationships between users."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User alerts and activity notifications."
+    }
+  }
+}
